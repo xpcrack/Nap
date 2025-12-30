@@ -1,0 +1,50 @@
+#!/bin/bash
+# Nap CLI wrapper
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PLIST_NAME="com.nap.ai.plist"
+TARGET_PLIST="$HOME/Library/LaunchAgents/$PLIST_NAME"
+
+case "$1" in
+    start)
+        echo "Starting Nap..."
+        launchctl load "$TARGET_PLIST" 2>/dev/null
+        launchctl start com.nap.ai
+        ;;
+    stop)
+        echo "Stopping Nap..."
+        launchctl stop com.nap.ai
+        launchctl unload "$TARGET_PLIST" 2>/dev/null
+        ;;
+    restart)
+        "$0" stop
+        sleep 1
+        "$0" start
+        ;;
+    status)
+        python3 "$SCRIPT_DIR/nap.py" status
+        ;;
+    wake)
+        python3 "$SCRIPT_DIR/nap.py" wake
+        ;;
+    sleep)
+        python3 "$SCRIPT_DIR/nap.py" sleep
+        ;;
+    logs)
+        tail -f "$HOME/Library/Logs/nap.log"
+        ;;
+    *)
+        echo "Nap - AI PC Power Manager"
+        echo ""
+        echo "Usage: nap <command>"
+        echo ""
+        echo "Commands:"
+        echo "  start    Start the Nap daemon"
+        echo "  stop     Stop the Nap daemon"
+        echo "  restart  Restart the Nap daemon"
+        echo "  status   Show PC status (online/offline, GPU load)"
+        echo "  wake     Wake PC manually"
+        echo "  sleep    Sleep PC manually"
+        echo "  logs     Tail the log file"
+        ;;
+esac

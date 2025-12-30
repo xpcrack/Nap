@@ -1,0 +1,16 @@
+pc:
+  ip: "YOUR_PC_IP"           # e.g., 192.168.1.100
+  mac: "YOUR_PC_MAC"         # e.g., AA-BB-CC-DD-EE-FF
+  user: "YOUR_PC_USERNAME"   # e.g., john
+  gpu_threshold: 10          # Sleep if GPU load < this %
+  wait_time_minutes: 5       # Wait before sleeping when GPU is busy
+  max_retries: 3
+  ai_ports: [11434, 8000, 1234]  # Ports to proxy (Ollama, etc.)
+
+proxy:
+  enabled: true
+  listen_port: 11435        # Local gateway port on Mac
+  wake_timeout: 30          # Max seconds to wait for PC to wake
+
+mac:
+  check_interval: 3         # Status check interval (seconds)
